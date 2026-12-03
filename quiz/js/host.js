@@ -6,6 +6,7 @@ import {
   escapeHtml,
   fmt,
   fmtNum,
+  fmtStat,
   LETTERS,
   CONF_LABELS,
   newCode,
@@ -117,7 +118,8 @@ function renderPreview() {
         q.type === 'zahl'
           ? `<div class="pv-opts">Lösung: ${Number.isFinite(q.value) ? `${fmtNum(q.value)}${q.tol ? ` ± ${fmtNum(q.tol)}` : ''} ${escapeHtml(q.unit)}` : '–'}</div>`
           : `<ol class="pv-opts" type="A">${q.options.map((o) => `<li class="${o.correct ? 'ok' : ''}">${fmt(o.text)}${o.correct ? ' ✓' : ''}</li>`).join('')}</ol>`;
-      return `<li><div class="pv-head"><span class="pv-num">${i + 1}</span><div class="pv-text">${fmt(q.text)}</div></div><div class="pv-tags">${tags}</div>${opts}</li>`;
+      const note = q.note ? `<div class="pv-note">Notiz: ${fmt(q.note)}</div>` : '';
+      return `<li><div class="pv-head"><span class="pv-num">${i + 1}</span><div class="pv-text">${fmt(q.text)}</div></div><div class="pv-tags">${tags}</div>${opts}${note}</li>`;
     })
     .join('');
 }
@@ -622,6 +624,31 @@ function renderConn({ connected, total }) {
 }
 
 function renderView() {
+  renderViewContent();
+  fitView();
+  $('#view').querySelectorAll('img').forEach((img) => {
+    if (!img.complete) img.addEventListener('load', fitView, { once: true });
+  });
+}
+
+// Inhalt notfalls verkleinern, damit am Beamer nichts gescrollt werden muss.
+function fitView() {
+  const v = $('#view');
+  const el = v.firstElementChild;
+  if (!el) return;
+  el.style.zoom = '';
+  let z = 1;
+  while (v.scrollHeight > v.clientHeight + 2 && z > 0.56) {
+    z -= 0.04;
+    el.style.zoom = z.toFixed(2);
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (S && !$('#stage').hidden) fitView();
+});
+
+function renderViewContent() {
   const v = $('#view');
   switch (S.phase) {
     case 'lobby':
@@ -676,8 +703,13 @@ function questionHead(q, { small = false } = {}) {
   if (q.type === 'zahl') meta.push('Zahl eingeben');
   return `
     <div class="q-meta">${meta.join(' · ')}</div>
-    <h1 class="q-text ${small ? 'small' : ''}">${fmt(q.text)}</h1>
+    <h1 class="q-text ${small ? 'small' : ''} ${lengthClass(q.text)}">${fmt(q.text)}</h1>
     ${q.img ? `<img class="q-img ${small ? 'small' : ''}" src="${escapeHtml(q.img)}" alt="">` : ''}`;
+}
+
+function lengthClass(text) {
+  const n = String(text).length;
+  return n > 260 ? 'xlong' : n > 140 ? 'long' : '';
 }
 
 function viewQuestion() {
@@ -736,9 +768,9 @@ function viewResults() {
       <div class="res-summary">${summary}</div>
       <div class="res-layout ${cri ? 'with-side' : ''}">
         <div class="res-main">${body}</div>
-        ${cri ? `<aside class="res-side">${cri}</aside>` : ''}
+        ${cri ? `<aside class="res-side">${cri}${expl}</aside>` : ''}
       </div>
-      ${expl}
+      ${cri ? '' : expl}
     </section>`;
 }
 
@@ -889,7 +921,7 @@ function numericResults(q, solved) {
   let prevInfo = '';
   if (S.round > 1) {
     const pv = Object.values(answersOf(S.qi, S.round - 1)).map((a) => a.a).filter(Number.isFinite).sort((a, b) => a - b);
-    if (pv.length) prevInfo = `<span class="muted">Runde ${S.round - 1}: Median ${fmtNum(quantile(pv, 0.5))}${unit}</span>`;
+    if (pv.length) prevInfo = `<span class="muted">Runde ${S.round - 1}: Median ${fmtStat(quantile(pv, 0.5))}${unit}</span>`;
   }
   return `
     <div class="histo">
@@ -898,8 +930,8 @@ function numericResults(q, solved) {
     </div>
     ${outside}
     <div class="numstats">
-      <span>Median <b>${fmtNum(med)}${unit}</b></span>
-      <span>Mittelwert <b>${fmtNum(mean)}${unit}</b></span>
+      <span>Median <b>${fmtStat(med)}${unit}</b></span>
+      <span>Mittelwert <b>${fmtStat(mean)}${unit}</b></span>
       <span>Spannweite <b>${fmtNum(vals[0])} – ${fmtNum(vals[n - 1])}</b></span>
       ${prevInfo}
     </div>`;
@@ -986,11 +1018,20 @@ function actions() {
       return { primary: { label: 'Erste Frage starten ▸', fn: () => startQuestion(0) }, secondary: [] };
     case 'frage':
       return { primary: { label: 'Abstimmung beenden ▸', fn: closeVoting }, secondary: [] };
-    case 'ergebnis':
-      return {
-        primary: hasSolution(q) ? { label: 'Lösung zeigen ▸', fn: showSolution } : next,
-        secondary: [{ label: '↻ Nochmal abstimmen', fn: revote, title: 'Neue Abstimmungsrunde zur selben Frage (Peer Instruction)' }],
-      };
+    case 'ergebnis': {
+      const secondary = [{ label: '↻ Nochmal abstimmen', fn: revote, title: 'Neue Abstimmungsrunde zur selben Frage (Peer Instruction)' }];
+      if (hasSolution(q)) {
+        secondary.push({
+          label: 'Weiter ohne Lösung',
+          title: 'Lösung nicht zeigen und direkt weitergehen (Punkte werden trotzdem vergeben)',
+          fn: () => {
+            awardPoints(S.qi);
+            next.fn();
+          },
+        });
+      }
+      return { primary: hasSolution(q) ? { label: 'Lösung zeigen ▸', fn: showSolution } : next, secondary };
+    }
     case 'loesung':
       return S.settings.lb
         ? { primary: { label: 'Rangliste ▸', fn: showLeaderboard }, secondary: [{ label: next.label.replace(' ▸', ''), fn: next.fn }] }

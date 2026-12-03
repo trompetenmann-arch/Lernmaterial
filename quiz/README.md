@@ -14,6 +14,7 @@ Ein Quiz im Stil von Abstimmungs-Apps: Die Lehrperson zeigt am Beamer einen QR-C
 3. Mit **→ / Leertaste / Bild↓** (funktioniert auch mit Presenter-Fernbedienungen) geht es Schritt für Schritt weiter:
    **Frage zeigen → Abstimmung beenden → Verteilung zeigen → Lösung zeigen → Rangliste → nächste Frage.**
 4. Nach dem Beenden einer Abstimmung kann mit **↻ Nochmal abstimmen** eine zweite Runde gestartet werden (Peer Instruction: erst allein abstimmen, dann mit den Nachbar:innen diskutieren, dann erneut abstimmen). Die Ergebnisse beider Runden werden nebeneinander gezeigt.
+   Mit **Weiter ohne Lösung** geht es direkt zur nächsten Frage, ohne die Lösung zu verraten (z. B. wenn die nächste Frage darauf aufbaut).
 5. Am Ende: Siegertreppchen, Übersicht aller Fragen und **CSV-Export** aller Antworten (für Excel, mit Sicherheit und Antwortzeit).
 
 Weitere Funktionen:
@@ -28,6 +29,20 @@ Weitere Funktionen:
 ## Fragen schreiben
 
 Die Fragen stehen in [`fragen.txt`](fragen.txt). Eine Datei kann mehrere Fragensets enthalten.
+
+Enthalten ist das Set **„Fehlvorstellungen in der Stochastik“** mit acht Fragen zu klassischen, gut untersuchten Fehlvorstellungen:
+
+| # | Fehlvorstellung | Quelle |
+|---|---|---|
+| 1–2 | Repräsentativität; Inkonsistenz zwischen „wahrscheinlichste“ und „unwahrscheinlichste“ Münzfolge | Konold et al. (1993); Kahneman & Tversky (1972) |
+| 3 | Spielerfehlschluss (Roulette) | „Monte-Carlo-Fehlschluss“ |
+| 4 | Gleichwahrscheinlichkeitsannahme (zwei Würfel) | Lecoutre (1992) |
+| 5 | Vernachlässigung des Stichprobenumfangs (Krankenhausproblem) | Kahneman & Tversky (1972) |
+| 6 | Fehlschluss der Zeitachse (Urne, bedingte Wahrscheinlichkeit) | Falk (1986) |
+| 7 | Basisratenvernachlässigung (Mammografie, Zahleneingabe) | Eddy (1982); Gigerenzer & Hoffrage (1995) |
+| 8 | Outcome-Approach (Regenwahrscheinlichkeit) | Konold (1989) |
+
+Tipp: Frage 1 nicht auflösen, sondern mit **Weiter ohne Lösung** direkt zu Frage 2 gehen. Die Erklärung von Frage 2 deckt beide ab.
 
 ```text
 # Titel des Fragensets
@@ -59,6 +74,7 @@ toleranz: 0
 | `min: 0`, `max: 100` | Bereich des Histogramms bei Zahlenfragen |
 | `bild: bilder/baum.png` | Bild zur Frage (relativ zum Ordner `quiz/` oder volle URL) |
 | `erklärung: …` | wird beim Auflösen am Beamer und auf den Handys gezeigt |
+| `notiz: …` | nur für Lehrende: erscheint in der Vorschau vor dem Start, nicht am Beamer |
 | `punkte: nein` | Frage zählt nicht für die Rangliste |
 
 Im Text funktionieren `**fett**`, `*kursiv*`, `x^{2}` (hochgestellt) und `P_{B}(A)` (tiefgestellt).

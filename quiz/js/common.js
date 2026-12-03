@@ -34,6 +34,7 @@ export function fmt(text) {
   h = h.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
   h = h.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>');
   h = h.replace(/_\{([^}]*)\}/g, '<sub>$1</sub>');
+  h = h.replace(/(\d) (%|‰)/g, '$1\u00a0$2'); // „50 %“ nicht umbrechen
   h = h.replace(/\n/g, '<br>');
   return h;
 }
@@ -41,6 +42,13 @@ export function fmt(text) {
 const numberFormat = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 });
 export function fmtNum(x) {
   return Number.isFinite(x) ? numberFormat.format(x) : '–';
+}
+
+// Für Kennzahlen (Mittelwert, Median): sinnvoll gerundet.
+export function fmtStat(x) {
+  if (!Number.isFinite(x)) return '–';
+  const digits = Math.abs(x) >= 100 ? 0 : Math.abs(x) >= 10 ? 1 : 2;
+  return new Intl.NumberFormat('de-DE', { maximumFractionDigits: digits }).format(x);
 }
 
 // Akzeptiert „3,5“, „3.5“, „1.000,5“, „ 12 % “ usw.
@@ -276,7 +284,7 @@ export class Relay {
 // ---------------------------------------------------------------------------
 
 const YES = /^(ja|j|yes|y|true|an|1)$/i;
-const KEY_RE = /^(zeit|sicherheit|mehrfach|zahl|toleranz|einheit|bild|erklärung|erklaerung|punkte|min|max)\s*:\s*(.*)$/i;
+const KEY_RE = /^(zeit|sicherheit|mehrfach|zahl|toleranz|einheit|bild|erklärung|erklaerung|notiz|punkte|min|max)\s*:\s*(.*)$/i;
 const OPT_RE = /^\s*([-+*])\s+(?:\[( |x|X)\]\s*)?(.*)$/;
 
 export function parseQuestions(raw) {
@@ -335,6 +343,7 @@ export function parseQuestions(raw) {
         limit: null,
         img: '',
         expl: '',
+        note: '',
         points: true,
         value: null,
         tol: 0,
@@ -392,6 +401,9 @@ export function parseQuestions(raw) {
           break;
         case 'bild':
           q.img = val;
+          break;
+        case 'notiz':
+          q.note = q.note ? `${q.note}\n${val}` : val;
           break;
         default:
           q.expl = q.expl ? `${q.expl}\n${val}` : val;
