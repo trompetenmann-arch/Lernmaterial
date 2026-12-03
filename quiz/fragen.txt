@@ -1,0 +1,98 @@
+<!--
+  FRAGEN FÜR DAS LIVE-QUIZ
+  ========================
+
+  # Titel            → beginnt ein neues Fragenset (mehrere Sets pro Datei möglich)
+  ## Fragetext       → beginnt eine neue Frage (weitere Zeilen darunter gehören zum Fragetext)
+  - [x] Antwort      → richtige Antwort
+  - [ ] Antwort      → falsche Antwort (ohne [x] überall = Umfrage ohne Lösung)
+
+  Optionale Zeilen unter einer Frage:
+  zeit: 30           → Zeitlimit in Sekunden (zeit: 0 = ohne Limit)
+  sicherheit: ja     → danach fragen, wie sicher man sich ist (geraten / eher sicher / sehr sicher)
+  mehrfach: ja       → mehrere Antworten wählbar (richtig nur, wenn genau alle richtigen gewählt)
+  zahl: 23           → Zahleneingabe statt Antwortoptionen; „zahl: ?“ = Schätzfrage ohne Lösung
+  toleranz: 2        → bei Zahlen: Abweichung, die noch als richtig zählt
+  einheit: %         → bei Zahlen: Einheit hinter dem Eingabefeld
+  min: 0 / max: 100  → bei Zahlen: Bereich des Histogramms
+  bild: bilder/x.png → Bild zur Frage (Pfad relativ zum Ordner quiz/ oder volle URL)
+  erklärung: …       → wird beim Auflösen angezeigt (auch auf den Handys)
+  notiz: …           → nur für Lehrende, erscheint in der Vorschau vor dem Start (nicht am Beamer)
+  punkte: nein       → Frage zählt nicht für die Rangliste
+
+  Formatierung im Text: **fett**, *kursiv*, `Code`, x^{2} (hochgestellt), P_{B}(A) (tiefgestellt).
+  Achtung: Diese Datei ist öffentlich einsehbar – inklusive der Lösungen.
+-->
+
+# Fehlvorstellungen in der Stochastik
+
+## Eine faire Münze wird fünfmal geworfen (K = Kopf, Z = Zahl). Welche Folge ist am **wahrscheinlichsten**?
+- [ ] `K K K Z Z`
+- [ ] `Z K K Z K`
+- [ ] `Z K Z Z Z`
+- [ ] `K Z K Z K`
+- [x] Alle vier Folgen sind gleich wahrscheinlich.
+sicherheit: ja
+erklärung: Jede bestimmte Folge hat die Wahrscheinlichkeit (1/2)^{5} = 1/32. Folgen, die „zufälliger aussehen“, wirken nur typischer (Repräsentativitätsheuristik; Kahneman & Tversky, 1972).
+notiz: Konold et al. (1993). Nach der Abstimmung NICHT auflösen, sondern mit „Weiter ohne Lösung“ direkt zu Frage 2 – sonst verrät die Lösung die nächste Frage.
+
+## Dieselbe Situation: Eine faire Münze wird fünfmal geworfen. Welche Folge ist am **unwahrscheinlichsten**?
+- [ ] `K K K Z Z`
+- [ ] `Z K K Z K`
+- [ ] `Z K Z Z Z`
+- [ ] `K Z K Z K`
+- [x] Alle vier Folgen sind gleich wahrscheinlich.
+sicherheit: ja
+erklärung: Jede Folge hat die Wahrscheinlichkeit 1/32. Wer eben „gleich wahrscheinlich“ gewählt hat und jetzt eine Folge nennt, antwortet inkonsistent – genau das beobachteten Konold et al. (1993) bei vielen Studierenden. Eine Deutung: Man versucht vorherzusagen, *welche Folge eintritt*, statt Wahrscheinlichkeiten zu vergleichen (Outcome-Approach, Konold 1989).
+notiz: Jetzt auflösen – die Erklärung deckt beide Fragen ab. Zum Vergleich: Bei Frage 1 haben vermutlich deutlich mehr „gleich wahrscheinlich“ gewählt als hier.
+
+## Beim Roulette ist zehnmal hintereinander „Rot“ gefallen. Worauf sollte man beim nächsten Spiel setzen, um die Gewinnchance zu maximieren?
+- [ ] Auf Schwarz – Schwarz ist jetzt „überfällig“.
+- [ ] Auf Rot – Rot hat gerade eine Glückssträhne.
+- [x] Egal – Rot und Schwarz sind gleich wahrscheinlich.
+sicherheit: ja
+erklärung: Die Kugel hat kein Gedächtnis: Die Runden sind unabhängig, P(Rot) = P(Schwarz) = 18/37. Der Glaube an einen „Ausgleich“ heißt Spielerfehlschluss oder Monte-Carlo-Fehlschluss – 1913 soll dort 26-mal in Folge Schwarz gefallen sein, viele verloren ihr Geld auf Rot. Der Glaube an Strähnen ist der umgekehrte Fehlschluss.
+notiz: Spielerfehlschluss (negative recency) vs. Glaube an Strähnen (positive recency / „hot hand“).
+
+## Zwei faire Würfel werden gleichzeitig geworfen. Was ist wahrscheinlicher?
+- [x] eine Fünf und eine Sechs
+- [ ] zwei Sechsen
+- [ ] beides gleich wahrscheinlich
+sicherheit: ja
+erklärung: „5 und 6“ kann auf zwei Arten entstehen (5|6 und 6|5): P = 2/36. „6 und 6“ nur auf eine: P = 1/36. Die Annahme, zufällige Ergebnisse seien von Natur aus gleich wahrscheinlich, heißt Gleichwahrscheinlichkeits-Fehlvorstellung (*equiprobability bias*; Lecoutre, 1992). Schon Leibniz hielt die Augensummen 11 und 12 für gleich wahrscheinlich.
+notiz: Didaktischer Anschluss: Würfel unterscheidbar machen (rot/blau) bzw. Baumdiagramm.
+
+## Eine Stadt hat zwei Krankenhäuser. Im größeren kommen täglich etwa 45 Babys zur Welt, im kleineren etwa 15. Etwa 50 % aller Babys sind Jungen, an einzelnen Tagen schwankt der Anteil. Ein Jahr lang wird notiert, an wie vielen Tagen **mehr als 60 %** der Neugeborenen Jungen waren. Welches Krankenhaus hat mehr solche Tage notiert?
+- [ ] das größere Krankenhaus
+- [x] das kleinere Krankenhaus
+- [ ] beide etwa gleich viele (Unterschied höchstens 5 %)
+sicherheit: ja
+erklärung: Kleine Stichproben schwanken stärker. Mehr als 60 % Jungen bedeutet im kleinen Haus mindestens 10 von 15 (an ≈ 15 % der Tage), im großen mindestens 28 von 45 (an ≈ 7 % der Tage). Die meisten Befragten bei Kahneman & Tversky (1972) wählten „etwa gleich viele“ – der Einfluss des Stichprobenumfangs wird übersehen.
+notiz: Krankenhausproblem (Kahneman & Tversky, 1972). Anschluss: Gesetz der großen Zahlen, Simulation.
+
+## Eine Urne enthält zwei weiße und zwei schwarze Kugeln. Es werden nacheinander zwei Kugeln ohne Zurücklegen gezogen. Man erfährt nur: Die **zweite** Kugel ist weiß. Wie groß ist die Wahrscheinlichkeit, dass die **erste** Kugel weiß war?
+- [ ] 1/2
+- [x] 1/3
+- [ ] 2/3
+- [ ] Das lässt sich nicht bestimmen.
+sicherheit: ja
+erklärung: Die Information über die zweite Kugel verändert unser Wissen über die erste – auch wenn diese früher gezogen wurde. Aus Symmetriegründen gilt P(1. weiß | 2. weiß) = P(2. weiß | 1. weiß) = 1/3. Die häufige Antwort 1/2 („die erste Ziehung stand doch schon fest“) beruht auf kausalem Denken entlang der Zeitachse (Falk, 1986).
+notiz: Fehlschluss der Zeitachse. Bedingte Wahrscheinlichkeit ≠ zeitlich-kausale Beziehung.
+
+## 1 % der Frauen, die an einer Routine-Mammografie teilnehmen, haben Brustkrebs. Hat eine Frau Brustkrebs, ist der Befund mit 80 % Wahrscheinlichkeit positiv. Hat sie keinen Brustkrebs, ist er trotzdem mit 9,6 % Wahrscheinlichkeit positiv. Eine Frau erhält einen positiven Befund. Wie wahrscheinlich ist es, dass sie Brustkrebs hat?
+zahl: 7.8
+toleranz: 2
+einheit: %
+min: 0
+max: 100
+sicherheit: ja
+erklärung: In natürlichen Häufigkeiten: Von 1000 Frauen haben 10 Brustkrebs, davon erhalten 8 einen positiven Befund. Von den 990 gesunden erhalten ≈ 95 ebenfalls einen positiven Befund. Also haben nur 8 von 103 Frauen mit positivem Befund Brustkrebs: ≈ 7,8 %. Bei Eddy (1982) schätzten fast alle befragten Ärzte etwa 75 % – die Basisrate wird vernachlässigt. Mit natürlichen Häufigkeiten gelingt die Aufgabe deutlich häufiger (Gigerenzer & Hoffrage, 1995).
+notiz: Basisratenvernachlässigung / Verwechslung von P(Krebs | positiv) und P(positiv | Krebs). Als richtig zählt 5,8 bis 9,8 %.
+
+## Der Wetterdienst gibt für morgen eine Regenwahrscheinlichkeit von 70 % an. Am nächsten Tag bleibt es trocken. Was lässt sich über die Vorhersage sagen?
+- [ ] Sie war falsch.
+- [ ] Sie war ungenau – richtig wären eher 30 % gewesen.
+- [x] An einem einzelnen Tag lässt sich nicht beurteilen, ob sie gut war.
+sicherheit: ja
+erklärung: Eine Wahrscheinlichkeitsangabe ist keine Ja/Nein-Prognose für den Einzelfall. Prüfen lässt sie sich nur über viele Tage: An Tagen mit „70 %“ sollte es in etwa 70 % der Fälle regnen. Wer „70 %“ als „es wird regnen“ liest, denkt im Sinne des Outcome-Approach (Konold, 1989).
+notiz: Outcome-Approach. Gute Überleitung zur frequentistischen Deutung von Wahrscheinlichkeit.
