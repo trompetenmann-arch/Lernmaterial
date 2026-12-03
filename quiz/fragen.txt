@@ -1,0 +1,68 @@
+<!--
+  FRAGEN FÜR DAS LIVE-QUIZ
+  ========================
+
+  # Titel            → beginnt ein neues Fragenset (mehrere Sets pro Datei möglich)
+  ## Fragetext       → beginnt eine neue Frage (weitere Zeilen darunter gehören zum Fragetext)
+  - [x] Antwort      → richtige Antwort
+  - [ ] Antwort      → falsche Antwort (ohne [x] überall = Umfrage ohne Lösung)
+
+  Optionale Zeilen unter einer Frage:
+  zeit: 30           → Zeitlimit in Sekunden (zeit: 0 = ohne Limit)
+  sicherheit: ja     → danach fragen, wie sicher man sich ist (geraten / eher sicher / sehr sicher)
+  mehrfach: ja       → mehrere Antworten wählbar (richtig nur, wenn genau alle richtigen gewählt)
+  zahl: 23           → Zahleneingabe statt Antwortoptionen; „zahl: ?“ = Schätzfrage ohne Lösung
+  toleranz: 2        → bei Zahlen: Abweichung, die noch als richtig zählt
+  einheit: %         → bei Zahlen: Einheit hinter dem Eingabefeld
+  min: 0 / max: 100  → bei Zahlen: Bereich des Histogramms
+  bild: bilder/x.png → Bild zur Frage (Pfad relativ zum Ordner quiz/ oder volle URL)
+  erklärung: …       → wird beim Auflösen angezeigt (auch auf den Handys)
+  punkte: nein       → Frage zählt nicht für die Rangliste
+
+  Formatierung im Text: **fett**, *kursiv*, x^{2} (hochgestellt), P_{B}(A) (tiefgestellt).
+  Achtung: Diese Datei ist öffentlich einsehbar – inklusive der Lösungen.
+-->
+
+# Beispiel: Stochastische Fehlvorstellungen
+
+## Lotto „6 aus 49“: Welche Tippreihe hat die größere Chance auf sechs Richtige?
+- [ ] 1 – 2 – 3 – 4 – 5 – 6
+- [ ] 3 – 11 – 19 – 27 – 38 – 44
+- [x] Beide haben dieselbe Chance.
+sicherheit: ja
+erklärung: Jede der 13 983 816 Kombinationen ist gleich wahrscheinlich. Die zweite Reihe wirkt nur „zufälliger“ (Repräsentativitätsheuristik).
+
+## Eine faire Münze zeigte fünfmal hintereinander „Kopf“. Was ist beim sechsten Wurf wahrscheinlicher?
+- [ ] Kopf – die Münze ist gerade „in Form“.
+- [ ] Zahl – Zahl ist jetzt „fällig“.
+- [x] Kopf und Zahl sind gleich wahrscheinlich.
+zeit: 30
+sicherheit: ja
+erklärung: Die Münze hat kein Gedächtnis: Die Würfe sind stochastisch unabhängig (Spielerfehlschluss, *gambler's fallacy*).
+
+## Zwei faire Würfel werden gleichzeitig geworfen. Was ist wahrscheinlicher?
+- [x] Eine Fünf und eine Sechs
+- [ ] Zwei Sechsen
+- [ ] Beides ist gleich wahrscheinlich.
+sicherheit: ja
+erklärung: „5 und 6“ kann auf zwei Arten entstehen (5|6 und 6|5): P = 2/36. Für „6 und 6“ gibt es nur eine: P = 1/36 (Gleichwahrscheinlichkeits-Fehlvorstellung, *equiprobability bias*).
+
+## Ein fairer Würfel wird 600-mal geworfen. Welche Aussagen sind richtig?
+- [x] Etwa 100 Sechsen sind zu erwarten.
+- [ ] Es fallen genau 100 Sechsen.
+- [x] Auch 85 Sechsen wären nicht ungewöhnlich.
+- [ ] Nach zehn Würfen ohne Sechs steigt die Chance auf eine Sechs.
+mehrfach: ja
+erklärung: Erwartungswert 100, Standardabweichung ≈ 9,1. Abweichungen von 15 sind also nicht ungewöhnlich – und Würfel haben kein Gedächtnis.
+
+## Wie viele Personen müssen mindestens in einem Raum sein, damit die Wahrscheinlichkeit, dass zwei am selben Tag Geburtstag haben, über 50 % liegt?
+zahl: 23
+min: 0
+max: 370
+erklärung: Schon bei 23 Personen gibt es 253 Paare – die Wahrscheinlichkeit für mindestens einen gemeinsamen Geburtstag liegt bei ≈ 50,7 %.
+
+## Wie sicher fühlen Sie sich im Umgang mit bedingten Wahrscheinlichkeiten?
+- [ ] sehr sicher
+- [ ] eher sicher
+- [ ] eher unsicher
+- [ ] sehr unsicher
